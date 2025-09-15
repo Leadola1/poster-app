@@ -1,90 +1,70 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { StyleSheet } from "react-native";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import CustomButton from "@/components/atoms/buttons/custom-button";
+import AddImageCard from "@/components/molecules/AddImageCard";
+import HorizontalList from "@/components/molecules/HorizontalList";
+import SettingsList from "@/components/molecules/SettingCard";
+import { ThemedText } from "@/components/themed-text";
+import { ThemedView } from "@/components/themed-view";
+
+const data = [
+  { id: "1", label: "Size", value: "1089 x 1920 px" },
+  { id: "2", label: "Color", value: "Foods and beverage" },
+];
 
 export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
+    <ThemedView style={[styles.HeadPadding, { paddingTop: 17, gap: 0 }]}>
+      <ThemedView style={styles.content}>
+        <ThemedView>
+          <ThemedText type="title">
+            What type of poster do you want to create?
+          </ThemedText>
+        </ThemedView>
+        <HorizontalList />
+        <AddImageCard />
+        <ThemedView style={styles.stepContainer}>
+          <ThemedText style={styles.settingText}>Settings</ThemedText>
+          <ThemedView
+            style={{
+              width: "100%",
+              paddingHorizontal: 4,
+              backgroundColor: "#161819",
+              borderRadius: 8,
+              marginBottom: 20,
+            }}
+          >
+            <SettingsList
+              data={data}
+              onPress={(id) => console.log("Pressed:", id)}
             />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
-
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
+          </ThemedView>
+        </ThemedView>
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
+      <ThemedView style={{ marginBottom: "15%" }}>
+        <CustomButton
+          label="Generate"
+          icon="cloud-upload"
+          onPress={() => console.log("Pressed Upload")}
+        />
       </ThemedView>
-    </ParallaxScrollView>
+    </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  HeadPadding: {
+    flex: 1,
+    paddingHorizontal: 16,
+  },
+  settingText: {
+    color: "grey",
+  },
+  content: {
+    flex: 1, // pushes bottomButton down
   },
   stepContainer: {
+    marginTop: 24,
     gap: 8,
     marginBottom: 8,
   },
@@ -93,6 +73,6 @@ const styles = StyleSheet.create({
     width: 290,
     bottom: 0,
     left: 0,
-    position: 'absolute',
+    position: "absolute",
   },
 });

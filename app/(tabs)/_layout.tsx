@@ -1,35 +1,62 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { Tabs, withLayoutContext } from "expo-router";
+import React from "react";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import GradientTabIndicator from "@/components/atoms/icons/gradientTabIndicator";
+import { ThemedView } from "@/components/themed-view";
+import { Colors } from "@/constants/theme";
+import { useHeaderHeight } from "@react-navigation/elements";
+import {
+  createMaterialTopTabNavigator,
+  MaterialTopTabNavigationEventMap,
+  MaterialTopTabNavigationOptions,
+} from "@react-navigation/material-top-tabs";
+import { ParamListBase, TabNavigationState } from "@react-navigation/native";
+
+const { Navigator } = createMaterialTopTabNavigator();
+
+const TopTabs = withLayoutContext<
+  MaterialTopTabNavigationOptions,
+  typeof Navigator,
+  TabNavigationState<ParamListBase>,
+  MaterialTopTabNavigationEventMap
+>(Navigator);
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  // const colorScheme = useColorScheme();
+  const colorScheme = "dark";
+  const headerHeight = useHeaderHeight();
+  const activeTintColor = Colors[colorScheme ?? "light"].tint;
+  const paddingTop = headerHeight + 10;
 
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+    <ThemedView style={{ flex: 1, paddingTop }}>
+      <TopTabs
+        screenOptions={{
+          tabBarIndicator: (props) => (
+            <GradientTabIndicator
+              {...props}
+              activeTintColor={activeTintColor}
+            />
+          ),
+          tabBarActiveTintColor: Colors[colorScheme ?? "light"].tint,
+          tabBarStyle: { backgroundColor: "transparent" },
+          tabBarIndicatorStyle: { backgroundColor: "transparent" },
+          tabBarLabelStyle: { fontSize: 16, fontWeight: "600" },
         }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
+      >
+        <Tabs.Screen
+          name="index"
+          options={{
+            title: "Smart script",
+          }}
+        />
+        <Tabs.Screen
+          name="explore"
+          options={{
+            title: "Advanced script",
+          }}
+        />
+      </TopTabs>
+    </ThemedView>
   );
 }
